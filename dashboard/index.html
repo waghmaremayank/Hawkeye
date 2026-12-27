@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Hawkeye · Clip workspace</title>
+  <link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Hawkeye home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9 16 3l13 6-13 20Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 11 8 5 8-5M16 16v7" fill="none" stroke="currentColor" stroke-width="2"/></svg>HAWKEYE<span>FUSION</span></a>
+    <span class="workspace-label">CLIP WORKSPACE <span class="version">0.3</span></span>
+    <div class="header-actions"><span id="connection" role="status">Connecting…</span><button id="frigate-open" class="button quiet">Frigate recordings <span aria-hidden="true">↗</span></button></div>
+  </header>
+  <div class="layout">
+    <aside class="library" aria-label="Clip library">
+      <div class="section-label">YOUR WORKSPACE</div>
+      <div class="library-heading"><h1>Clips</h1><span id="clip-count" class="count">0</span></div>
+      <button id="upload" class="button primary full"><span aria-hidden="true">＋</span> Import clip</button>
+      <input type="file" id="file" accept="video/*,.mkv" hidden>
+      <p class="hint">Up to 3 min · 150 MB per clip</p>
+      <div id="clip-list" class="clip-list"></div>
+      <div class="library-footer"><span class="section-label">LOCAL PROCESSING</span><p>Your clips and model results stay on this computer.</p><button id="example" class="text-button">Try the example clip <span aria-hidden="true">→</span></button></div>
+    </aside>
+    <main>
+      <div class="page-heading"><div><div class="eyebrow">OBSERVE / REVIEW</div><h2 id="clip-title">See the detail.<br>Follow the movement.</h2><p id="clip-subtitle">Import a clip to detect objects and review their tracks.</p></div><span id="source-badge" class="badge">LOCAL REPLAY</span></div>
+      <div id="notice" class="notice" role="alert" hidden></div>
+      <section id="empty" class="empty-state">
+        <svg class="empty-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 12H12v8m32-8h8v8M12 44v8h8m32-8v8h-8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="19" y="22" width="26" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m29 27 8 5-8 5Z" fill="currentColor"/></svg>
+        <h3>A closer look starts with a clip.</h3><p>Detect objects, follow temporary tracks, and jump<br>straight to the moments that matter.</p><button id="empty-upload" class="button primary">Choose a video <span aria-hidden="true">↑</span></button><span class="small-muted">MP4, MOV, AVI, MKV, or WebM</span>
+      </section>
+      <section id="review" hidden>
+        <div id="processing" class="processing" role="status" hidden><div><span id="process-stage">Queued</span><strong id="process-percent">0%</strong></div><progress id="progress" max="100" value="0"></progress><p id="process-help">Analysis runs locally. You can keep browsing while it finishes.</p><button id="retry" class="button quiet" hidden>Retry analysis</button></div>
+        <div class="review-grid">
+          <div class="video-column">
+            <div class="player-toolbar"><span><span class="replay-dot"></span> RECORDED CLIP</span><label class="switch"><input id="boxes-toggle" type="checkbox" checked> Object boxes</label></div>
+            <div class="player" id="player"><video id="video" controls preload="metadata" playsinline aria-label="Clip playback"></video><canvas id="overlay" aria-hidden="true"></canvas><div id="video-wait" class="video-wait">Preparing your clip…</div></div>
+            <div class="video-meta"><span id="video-meta">—</span><span id="sample-note">Detection sampled at 5 fps</span></div>
+            <section class="timeline-panel" aria-labelledby="timeline-title"><div class="panel-heading"><h3 id="timeline-title">Object timeline</h3><span id="time-display" class="mono">00:00 / 00:00</span></div><canvas id="timeline" height="56" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek clip"><div class="timeline-caption"><span>Each bar shows detected objects at that moment</span><button id="clear-selection" class="text-button" hidden>Clear track selection</button></div></section>
+            <section class="model-panel"><div class="panel-heading"><h3>Scene context <span class="badge subtle">EXPERIMENTAL</span></h3><span class="small-muted">VideoResNet R3D-18</span></div><div id="actions" class="action-list"><p class="hint">Scene labels appear after analysis.</p></div><p class="model-note">General action labels from Kinetics-400. Scores describe model output and do not establish violence, intent, or safety.</p></section>
+          </div>
+          <aside class="objects-panel" aria-label="Detected tracks"><div class="panel-heading"><h3>Object tracks</h3><span id="track-count" class="count">0</span></div><p class="hint">Select a track to jump to its first appearance.</p><label class="field-label" for="class-filter">Object class</label><select id="class-filter"><option value="all">All classes</option></select><div class="confidence-label"><label class="field-label" for="confidence">Minimum score</label><output id="confidence-value">45%</output></div><input id="confidence" type="range" min="45" max="95" value="45" step="5"><div id="tracks" class="tracks"><p class="hint">Tracks appear after analysis.</p></div><p class="tracking-note">IDs apply to this clip only. Occlusion or crossing objects can split or switch a track.</p></aside>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="frigate-dialog"><div class="dialog-heading"><div><div class="eyebrow">CONNECTED SOURCE</div><h2>Frigate recordings</h2></div><button id="frigate-close" class="icon-button" aria-label="Close Frigate recordings">×</button></div><p>Import a recorded event for local clip analysis.</p><div id="frigate-status" role="status"></div><div id="frigate-list"></div><button id="frigate-refresh" class="button quiet">Refresh recordings</button></dialog>
+</body>
+</html>
