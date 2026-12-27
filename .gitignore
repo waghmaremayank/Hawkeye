@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.env
+data/raw/
+data/models/
+data/runtime/
+reports/screenshots/
+HAWKEYE_FUSION_CODEX_GUIDE.md
+GGTokens.md
+*.zip
+*.log
