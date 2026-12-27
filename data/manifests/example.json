@@ -1,0 +1,9 @@
+{
+  "sample_id": "bus-interior-example",
+  "relative_path": "data/raw/example.mp4",
+  "original_source": "User workspace bus-violence/NoViolence/NONVIOLENCE_100.mp4",
+  "sha256": "565008a12c612c934b3ea53c7aeba5f67d5608c714218b11002b712dc1ffa2ec",
+  "use": "Local inference demonstration only",
+  "rights_status": "User-provided footage. Redistribution and training rights have not been independently verified.",
+  "label_usage": "No filename-derived ground truth is used for inference or reported metrics."
+}

@@ -1,0 +1,86 @@
+# Local file replay only. The CPU detector is for this demonstration.
+mqtt:
+  enabled: false
+detectors:
+  cpu:
+    type: cpu
+    num_threads: 2
+cameras:
+  example_replay:
+    ffmpeg:
+      inputs:
+        - path: /media/example.mp4
+          input_args: -re -stream_loop -1 -fflags +genpts
+          roles:
+            - detect
+            - record
+    detect:
+      enabled: true
+      width: 640
+      height: 480
+      fps: 5
+    objects:
+      track:
+        - person
+    record:
+      enabled: true
+      continuous:
+        days: 1
+      alerts:
+        retain:
+          days: 1
+      detections:
+        retain:
+          days: 1
+  violence_replay:
+    ffmpeg:
+      inputs:
+        - path: /media/bus-violence/Violence/VIOLENCE_1000.mp4
+          input_args: -re -stream_loop -1 -fflags +genpts
+          roles:
+            - detect
+            - record
+    detect:
+      enabled: true
+      width: 640
+      height: 360
+      fps: 5
+    objects:
+      track:
+        - person
+    record:
+      enabled: true
+      continuous:
+        days: 1
+      alerts:
+        retain:
+          days: 1
+      detections:
+        retain:
+          days: 1
+  nonviolence_replay:
+    ffmpeg:
+      inputs:
+        - path: /media/bus-violence/NoViolence/NONVIOLENCE_101.mp4
+          input_args: -re -stream_loop -1 -fflags +genpts
+          roles:
+            - detect
+            - record
+    detect:
+      enabled: true
+      width: 640
+      height: 480
+      fps: 5
+    objects:
+      track:
+        - person
+    record:
+      enabled: true
+      continuous:
+        days: 1
+      alerts:
+        retain:
+          days: 1
+      detections:
+        retain:
+          days: 1
