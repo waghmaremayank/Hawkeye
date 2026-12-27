@@ -1,0 +1,27 @@
+services:
+  hawkeye:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - ./data:/app/data
+    environment:
+      HAWKEYE_FRIGATE_URL: ${HAWKEYE_FRIGATE_URL:-}
+      HAWKEYE_FRIGATE_TOKEN: ${HAWKEYE_FRIGATE_TOKEN:-}
+  frigate:
+    profiles: [frigate-demo]
+    image: ghcr.io/blakeblackshear/frigate:0.18.4
+    shm_size: "256mb"
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - frigate-config:/config
+      - ./configs/frigate.yml:/config/config.yml:ro
+      - ./data/raw/example.mp4:/media/example.mp4:ro
+      - ../../../bus-violence:/media/bus-violence:ro
+      - frigate-media:/media/frigate
+    tmpfs:
+      - /tmp/cache:size=256m
+volumes:
+  frigate-config:
+  frigate-media:
