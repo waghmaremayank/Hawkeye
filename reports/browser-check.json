@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "trackCount": 5,
+  "checks": [
+    "real clip upload",
+    "pretrained model inference",
+    "track selection",
+    "overlay toggle",
+    "confidence filter",
+    "Frigate unavailable state",
+    "dialog keyboard dismissal",
+    "mobile overflow",
+    "reduced motion"
+  ],
+  "browserErrors": []
+}
